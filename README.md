@@ -73,6 +73,19 @@ Open `http://localhost:8080/test_page.html` and click around!
 
 ---
 
+## 🎥 Project Preview
+
+A short walkthrough demonstrating:
+- Event tracking (page views & clicks)
+- Session analytics dashboard
+- User journey visualization
+- Click heatmap
+
+▶️ **Watch Demo Video:**  
+https://drive.google.com/file/d/1Au6D1T2eawyFoPHI543puGLKyaHFzpjv/view?usp=sharing
+
+---
+
 ## Why I Did Things This Way (Assumptions)
 
 - **Session IDs**: I made the tracker generate a **new Session ID every time you refresh the page**. Usually, you'd want to remember the user, but for testing this assignment, it's annoying to manually clear cookies to start a new "session". This way, you just hit refresh to act like a new user.
