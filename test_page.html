@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CausalFunnel - E-Commerce Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0070f3;
+            --surface: #ffffff;
+            --background: #f5f7fa;
+            --text: #1a202c;
+            --border: #e2e8f0;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #111; }
+        p.subtitle { color: #666; font-size: 1.1rem; }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            background: #f8fafc;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #0060df;
+            box-shadow: 0 4px 12px rgba(0, 112, 243, 0.3);
+        }
+
+        .interactive-area {
+            width: 100%;
+            height: 250px;
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: crosshair;
+            transition: all 0.2s;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-area:hover {
+            background: #f1f5f9;
+            border-color: var(--primary);
+        }
+
+        .interactive-area.clicked {
+            background: #eff6ff;
+            border-color: var(--primary);
+        }
+
+        .status-badge {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            background: #dcfce7;
+            color: #166534;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .status-badge.visible {
+            opacity: 1;
+        }
+        
+        .pulse {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(0, 112, 243, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+            75%, 100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            CausalFunnel Demo
+        </div>
+        <div style="font-size: 0.9rem; color: #666;">Full Stack Assessment</div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>E-Commerce Analytics Demo</h1>
+            <p class="subtitle">Simple demo webpage to test tracking</p>
+        </div>
+
+        <div class="demo-grid">
+            <div class="card">
+                <h3 style="margin-top: 0">Product Interactions</h3>
+                <p>Simulate shopping behavior.</p>
+                <div class="btn-group">
+                    <button class="btn btn-primary">Add to Cart</button>
+                    <button class="btn">View Details</button>
+                </div>
+                <button class="btn" style="width: 100%">Proceed to Checkout</button>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-top: 0">Heatmap Target</h3>
+                <p>Click anywhere inside this box.</p>
+                <div class="interactive-area" id="clickArea">
+                    <span style="font-weight: 500; color: #64748b">Interactive Zone</span>
+                    <span style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem">Click coordinates are tracked</span>
+                </div>
+                <!-- Mini feedback area -->
+                <div style="text-align: center;">
+                    <span id="clickFeedback" class="status-badge">Event Tracked!</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Load the tracker with cache busting -->
+    <script>
+        var script = document.createElement('script');
+        script.src = "./project/tracker/tracker.js?v=" + new Date().getTime();
+        document.body.appendChild(script);
+    </script>
+    
+    <script>
+        const area = document.getElementById('clickArea');
+        const feedback = document.getElementById('clickFeedback');
+
+        area.addEventListener('click', function(e) {
+            // Visual feedback
+            this.classList.add('clicked');
+            feedback.classList.add('visible');
+            
+            // Add pulse effect at click location
+            const pulse = document.createElement('div');
+            pulse.className = 'pulse';
+            pulse.style.left = (e.clientX - area.getBoundingClientRect().left - 10) + 'px';
+            pulse.style.top = (e.clientY - area.getBoundingClientRect().top - 10) + 'px';
+            this.appendChild(pulse);
+            
+            setTimeout(() => {
+                this.classList.remove('clicked');
+                feedback.classList.remove('visible');
+                pulse.remove();
+            }, 600);
+        });
+    </script>
+</body>
+</html>
